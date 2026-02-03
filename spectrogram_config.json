@@ -1,0 +1,16 @@
+{
+    "n_fft": 2048,
+    "window_length_ratio": 1.0,
+    "hop_length_ratio": 0.25,
+    "n_mels": 128,
+    "top_db": 50.0,
+    "f_min": 0.0,
+    "f_max": 4000.0,
+    "window": "hann",
+    "figsize": [
+        10,
+        4
+    ],
+    "y_axis": "linear",
+    "cmap": "magma"
+}
