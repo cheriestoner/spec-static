@@ -2,8 +2,8 @@ import librosa
 import librosa.display 
 import matplotlib.pyplot as plt 
 import numpy as np 
-import os from pathlib 
-import Path 
+import os
+from pathlib import Path 
 import json 
 from dataclasses import dataclass, asdict
 
@@ -33,17 +33,17 @@ class SpectrogramGenerator:
         plt.savefig(output_path, bbox_inches='tight', pad_inches=0)
         plt.close()
 
-    # def create_spectrogram_mel(self, audio_path, output_path):
-    #     y, sr = librosa.load(audio_path)
-    #     win_length = int(self.config.window_length_ratio * self.config.n_fft)
-    #     hop_length = int(self.config.hop_length_ratio * win_length)
-    #     S = librosa.feature.melspectrogram(y=y, sr=sr, n_fft=self.config.n_fft, 
-    #                                        win_length=win_length, 
-    #                                         hop_length=hop_length, 
-    #                                         n_mels=self.config.n_mels, 
-    #                                         window=self.config.window)
-    #     S_dB = librosa.power_to_db(S, ref=np.max, top_db=self.config.top_db)
-    #     self._save_plot(S_dB, sr, output_path, 'mel')
+    def create_spectrogram_mel(self, audio_path, output_path):
+        y, sr = librosa.load(audio_path)
+        win_length = int(self.config.window_length_ratio * self.config.n_fft)
+        hop_length = int(self.config.hop_length_ratio * win_length)
+        S = librosa.feature.melspectrogram(y=y, sr=sr, n_fft=self.config.n_fft, 
+                                           win_length=win_length, 
+                                           hop_length=hop_length, 
+                                           n_mels=self.config.n_mels, 
+                                           window=self.config.window)
+        S_dB = librosa.power_to_db(S, ref=np.max, top_db=self.config.top_db)
+        self._save_plot(S_dB, sr, output_path, 'mel')
 
     def create_spectrogram(self, audio_path, output_path):
         y, sr = librosa.load(audio_path)
@@ -69,7 +69,7 @@ def main():
     generator = SpectrogramGenerator(config)
     
     # Save configuration
-    generator.save_config(processed_data_dir / 'spectrogram_config.json')
+    generator.save_config('spectrogram_config.json')
     
     for audio_file in raw_data_dir.rglob('*.wav'):
         print(f'Processing {audio_file.name}...')
